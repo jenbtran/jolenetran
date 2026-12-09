@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolene Tran · guitar, games & more</title>
+<meta name="description" content="Jolene Tran's little corner of the internet: guitar, games, art, dog rescue, theater and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=60">
+</head>
+<body>
+
+<!-- Penguin drawings, reused all over the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Jolene's penguin, from her drawing, facing forward (beak + belly centered).
+         Colors: --p-body (black), --p-belly, --p-beak, --p-beak-line -->
+    <filter id="handdrawn" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+    </filter>
+    <symbol id="penguin" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="189" rx="48" ry="6" fill="#000" opacity=".1"/>
+      <g filter="url(#handdrawn)" stroke-linejoin="round">
+        <!-- feet -->
+        <path d="M60 181 L84 168 L99 174 L86 185 Z" fill="var(--p-beak)" stroke="var(--p-beak-line)" stroke-width="1.2"/>
+        <path d="M140 181 L116 168 L101 174 L114 185 Z" fill="var(--p-beak)" stroke="var(--p-beak-line)" stroke-width="1.2"/>
+        <!-- body + flippers -->
+        <path d="M70 70 C66 76 64 82 62 88 C54 102 42 114 32 122 C30 124 31 127 34 126 C42 123 49 120 55 117
+                 C55 128 56 140 59 150 C64 162 80 172 100 172 C120 172 136 162 141 150 C144 140 145 128 145 117
+                 C151 120 158 123 166 126 C169 127 170 124 168 122 C158 114 146 102 138 88 C136 82 134 76 130 70 Z" fill="var(--p-body)"/>
+        <!-- head -->
+        <ellipse cx="100" cy="40" rx="45" ry="38" fill="var(--p-body)"/>
+        <!-- white belly, centered -->
+        <path d="M100 84 C119 84 132 108 132 131 C132 150 119 162 100 162 C81 162 68 150 68 131 C68 108 81 84 100 84 Z" fill="var(--p-belly)"/>
+        <!-- sleepy eyes -->
+        <ellipse cx="78" cy="45" rx="10.4" ry="4.4" fill="var(--p-belly)"/>
+        <ellipse cx="78.6" cy="45" rx="6.6" ry="2.3" fill="var(--p-body)"/>
+        <ellipse cx="122" cy="45" rx="10.4" ry="4.4" fill="var(--p-belly)"/>
+        <ellipse cx="121.4" cy="45" rx="6.6" ry="2.3" fill="var(--p-body)"/>
+        <!-- beak, centered -->
+        <path d="M87 55 C95 54 105 54 113 55 C110 62 105 69 101 74 C100.4 75 99.6 75 99 74 C95 69 90 62 87 55 Z"
+              fill="var(--p-beak)" stroke="var(--p-beak-line)" stroke-width="1.3"/>
+      </g>
+    </symbol>
+    <!-- electric guitar (berry body, white pickguard) -->
+    <g id="eguitar">
+      <g transform="translate(98 136) rotate(35) scale(.9)" stroke="#1c1a20" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M-5 -95 L-6.5 -113 C-2 -118 7 -116 8 -109 L4.5 -95 Z" fill="#2c2733"/>
+        <rect x="-3.8" y="-97" width="7.6" height="80" rx="1.5" fill="#c9a27a"/>
+        <path d="M-22 -20 C-30 -36 -17 -42 -11 -31 C-7 -24 7 -24 11 -31 C19 -44 33 -31 26 -18 C35 -3 31 22 14 28 C4 32 -5 32 -14 28 C-31 22 -35 -4 -22 -20 Z" fill="#c56b86"/>
+        <path d="M-14 -18 C-6 -14 6 -14 10 -20 C18 -10 18 8 6 16 C-2 20 -12 16 -16 6 C-20 -4 -18 -12 -14 -18 Z" fill="#fbf9fd" stroke-width="1.2"/>
+        <rect x="-8" y="-11" width="16" height="4.5" rx="1" fill="#1c1a20" stroke="none"/>
+        <rect x="-8" y="-1" width="16" height="4.5" rx="1" fill="#1c1a20" stroke="none"/>
+        <rect x="-7" y="10" width="14" height="3.5" rx="1" fill="#9a94a3" stroke="none"/>
+        <circle cx="15" cy="10" r="2.6" fill="#fbe83c" stroke-width="1"/>
+        <circle cx="17" cy="18" r="2.6" fill="#fbe83c" stroke-width="1"/>
+        <path d="M-1.6 -110 V12 M0 -110 V12 M1.6 -110 V12" stroke="#e8e4ee" stroke-width=".5" opacity=".8"/>
+      </g>
+    </g>
+    <symbol id="penguin-guitar" viewBox="0 0 200 200">
+      <use href="#penguin"/>
+      <use href="#eguitar"/>
+      <use href="#beret"/>
+    </symbol>
+    <!-- beret (tilted); color is --beret in styles.css -->
+    <symbol id="beret" viewBox="0 0 200 200">
+      <g transform="translate(0 -22) rotate(-14 100 32)">
+        <path d="M56 36c2-20 86-22 90-2 1 6-10 9-45 9s-46-1-45-7z" fill="var(--beret)"/>
+        <ellipse cx="100" cy="40" rx="42" ry="5" fill="#000" opacity=".14"/>
+        <path d="M70 26c10-6 30-8 44-6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25" fill="none"/>
+        <rect x="97" y="10" width="6" height="10" rx="3" fill="var(--beret)"/>
+      </g>
+    </symbol>
+    <symbol id="penguin-art" viewBox="0 0 200 200">
+      <use href="#penguin"/>
+      <path d="M62 36c10-18 66-22 80-2 4 6-6 8-40 8s-44 0-40-6z" fill="var(--ash-purple)"/>
+      <circle cx="100" cy="24" r="5" fill="var(--ash-purple)"/>
+      <g transform="rotate(35 170 110)">
+        <rect x="166" y="70" width="6" height="60" rx="3" fill="#8a6a50"/>
+        <path d="M164 64q5-16 10 0v8h-10z" fill="var(--zap)"/>
+      </g>
+    </symbol>
+    <symbol id="penguin-book" viewBox="0 0 200 200">
+      <use href="#penguin"/>
+      <path d="M58 118l42 8 42-8v34l-42 8-42-8z" fill="var(--ash-purple)"/>
+      <path d="M100 126v34" stroke="#2a2430" stroke-width="2" opacity=".4"/>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Jolene <span>✦</span></a>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#art">art</a></li>
+      <li><a href="#games">games</a></li>
+      <li><a href="#dogs">rescue</a></li>
+      <li><a href="#sports">sports</a></li>
+      <li><a href="#theater">theater</a></li>
+      <li><a href="#poem">poem</a></li>
+      <li><a href="#guitar">guitar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">✦ 8th grader · Bay Area</span>
+      <h1><span class="nowrap">Hi, I’m Jolene.</span><br><em>I draw, I strum,</em><br>I wonder.</h1>
+      <p>Welcome to my little corner of the internet: my electric guitar, the rescue dogs I help, the games I help make, and the stories that stick with me.</p>
+      <div class="hero-actions">
+        <a href="#games" class="btn btn-zap">See what I do <svg><use href="#bolt"/></svg></a>
+        <a href="#about" class="btn btn-ghost">About me</a>
+      </div>
+    </div>
+    <div class="hero-penguin">
+      <!-- 3D penguin (penguin-3d.js). The flat drawing below shows only if 3D can't run. -->
+      <div class="stage3d" id="penguin3d" role="img" aria-label="A 3D penguin in a beret playing electric guitar. Drag to spin, tap to hop."></div>
+      <svg class="big fallback" id="hero-penguin" role="img" aria-label="A penguin in a beret playing electric guitar"><use href="#penguin-guitar"/></svg>
+      <span class="hint">drag to spin · tap to hop</span>
+      <span class="penguin-note">This is an Adélie penguin that I drew!</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img class="mini pose" data-pose="wave" alt="">
+      <!-- Photos of Jolene live in images/about/. Add more by copying a <figure class="slide"> block. -->
+      <div class="carousel light about-carousel">
+        <button class="car-btn prev" type="button" aria-label="Previous photo">‹</button>
+        <div class="track" tabindex="0" aria-label="Photos of Jolene">
+          <figure class="slide"><div class="frame"><img src="images/about/about-1.jpg" alt="Jolene smiling on a wooden bridge by a pond and waterfall in a garden, holding a warm drink"></div></figure>
+        </div>
+        <button class="car-btn next" type="button" aria-label="Next photo">›</button>
+        <div class="dots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About me</span>
+      <h2 class="section-title">A little bit about me</h2>
+      <p class="lead">Hi, I’m Jolene Tran! I’m a curious 8th grader who loves bringing creativity into everything I do, from music and games to helping animals.</p>
+      <div class="word-card">
+        <small>One word to describe me</small>
+        <p class="word">selcouth <span class="pron">(adj.)</span></p>
+        <p class="def">An Old English word meaning <i>unfamiliar, rare, and strange, yet marvelous</i>.</p>
+      </div>
+      <ul class="about-facts">
+        <li><span>⚡</span><b>Fun fact</b><p>I’m a huge avian fan, from penguins to parakeets</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ART ================= -->
+<section class="art" id="art">
+  <div class="wrap">
+    <!-- Art: images load from her Artsonia portfolio. Change a slide by swapping the id number. -->
+    <div class="art-block reveal">
+      <span class="eyebrow">🎨 Art</span>
+      <h2 class="section-title">Some of my art</h2>
+      <p class="art-count"><b>57+</b> pieces published on Artsonia</p>
+      <div class="art-marquee" tabindex="0" aria-label="Some of Jolene's artwork, scrolling">
+        <div class="art-strip">
+          <figure><img src="https://images.artsonia.com/art/134884803.jpg?maxwidth=900&amp;maxheight=900" alt="Pink paper flowers with curled green leaves on a bright pink background"><figcaption>Paper flowers</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/146423622.jpg?maxwidth=900&amp;maxheight=900" alt="A branch covered in small pink cherry blossoms"><figcaption>Cherry blossoms</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/137123495.jpg?maxwidth=900&amp;maxheight=900" alt="A soft blue heart glowing in the center of blue and yellow watercolor rays"><figcaption>Glowing heart</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/124433712.jpg?maxwidth=900&amp;maxheight=900" alt="A watercolor penguin wearing a little red crown"><figcaption>Penguin with a crown</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/155094361.jpg?maxwidth=900&amp;maxheight=900" alt="A line drawing of many surreal faces and eyes woven together, colored in soft pencil"><figcaption>Tangled faces</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/153049740.jpg?maxwidth=900&amp;maxheight=900" alt="A clay sculpture of a realistic eye set inside pink, fleshy eyelids"><figcaption>Ceramic eye</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/154461776.jpg?maxwidth=900&amp;maxheight=900" alt="A repeating pattern of grinning clown faces on a blue background"><figcaption>Clown pattern</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/138088804.jpg?maxwidth=900&amp;maxheight=900" alt="A black-and-white op-art checkerboard that bends into a tunnel"><figcaption>Checkerboard illusion</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/148968512.jpg?maxwidth=900&amp;maxheight=900" alt="A 3D paper food truck with hand-drawn details and a clay taco on the roof"><figcaption>Taco truck</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/135332610.jpg?maxwidth=900&amp;maxheight=900" alt="Watercolor orange slices on a soft blue background"><figcaption>Orange slices</figcaption></figure>
+          <figure><img src="https://images.artsonia.com/art/132784523.jpg?maxwidth=900&amp;maxheight=900" alt="Three rainbow-colored ice cream scoops in cones, one topped with a cookie"><figcaption>Rainbow ice cream</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/134884803.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Paper flowers</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/146423622.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Cherry blossoms</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/137123495.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Glowing heart</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/124433712.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Penguin with a crown</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/155094361.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Tangled faces</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/153049740.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Ceramic eye</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/154461776.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Clown pattern</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/138088804.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Checkerboard illusion</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/148968512.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Taco truck</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/135332610.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Orange slices</figcaption></figure>
+          <figure aria-hidden="true"><img src="https://images.artsonia.com/art/132784523.jpg?maxwidth=900&amp;maxheight=900" alt=""><figcaption>Rainbow ice cream</figcaption></figure>
+        </div>
+      </div>
+      <a class="btn btn-ghost art-link" href="https://www.artsonia.com/artists/portfolio.asp?id=14951406" target="_blank" rel="noopener">See all 57+ pieces on Artsonia →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= SCRIPTURE ================= -->
+<section class="scripture" id="scripture">
+  <div class="wrap reveal">
+    <span class="eyebrow">🕊️ Favorite scripture</span>
+    <h2 class="section-title">Psalm 23</h2>
+    <div class="verse">
+      <p class="first">The Lord is my shepherd; I shall not want.</p>
+      <p>He maketh me to lie down in green pastures: he leadeth me beside the still waters.</p>
+      <p>He restoreth my soul.</p>
+    </div>
+    <cite>Psalm 23:1–3 (KJV)</cite>
+    <div class="sheep" aria-hidden="true"><span>🐑</span><span>🐑</span><span>🐑</span></div>
+  </div>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section class="games" id="games">
+  <div class="wrap">
+    <img class="sec-penguin pose" data-pose="game" alt="">
+    <div class="reveal">
+      <span class="eyebrow">🎮 Game designer</span>
+      <h2 class="section-title">Making mobile games</h2>
+      <p class="lead">I develop games with <b>Hachimimi Games</b>. This year I’ve worked on 3+ games.</p>
+    </div>
+    <div class="design-process reveal">
+      <h3>How I took <b>Cloud Merger</b> from idea to game</h3>
+      <ol>
+        <li><span class="step">1</span><b>Ideas</b><p>Brainstormed what the game could be.</p></li>
+        <li><span class="step">2</span><b>Design drafts</b><p>Turned the ideas into design drafts.</p></li>
+        <li><span class="step">3</span><b>Game concept</b><p>Shaped how it plays and what makes it fun.</p></li>
+        <li><span class="step">4</span><b>Working with our developer</b><p>Coordinated with our developer to build it.</p></li>
+        <li><span class="step">5</span><b>Revenue</b><p>Planned how the game makes money.</p></li>
+      </ol>
+    </div>
+    <div class="game-grid">
+      <a class="game-card reveal" href="https://jenbtran.github.io/cloud-merger-site/" target="_blank" rel="noopener">
+        <div class="game-art" style="background:linear-gradient(150deg,#cfc4e0,#a99fba)"><span>☁️⚡</span></div>
+        <div class="game-info">
+          <h3>Cloud Merger</h3>
+          <p>Merge clouds, make lightning. I designed this one from the first idea.</p>
+          <span class="visit">Visit the game site →</span>
+        </div>
+      </a>
+      <a class="game-card reveal" href="https://jenbtran.github.io/stack-snack-site" target="_blank" rel="noopener">
+        <div class="game-art" style="background:linear-gradient(150deg,#f1e6c8,#e2cfe0)"><span>🥞</span></div>
+        <div class="game-info">
+          <h3>Stack Snack</h3>
+          <p>Tap, drop, stack.</p>
+          <span class="visit">Visit the game site →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOG RESCUE ================= -->
+<section class="dogs" id="dogs">
+  <div class="wrap">
+    <!-- Dog photos live in images/dogs/. Add more by copying a <figure class="slide"> block. -->
+    <div class="carousel light reveal">
+      <button class="car-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="track" tabindex="0" aria-label="Photos from dog rescue events">
+        <figure class="slide"><div class="frame"><img src="images/dogs/rescue-1.jpg" alt="Jolene crouching next to a white rescue dog lying on its back, wearing an Adopt Me leash" loading="lazy"></div></figure>
+        <figure class="slide"><div class="frame"><img src="images/dogs/rescue-2.jpg" alt="Jolene giving belly rubs to a happy rescue dog at an adoption event" loading="lazy"></div></figure>
+        <figure class="slide"><div class="frame"><img src="images/dogs/rescue-3.jpg" alt="Jolene smiling with a rescue dog relaxing on the pavement" loading="lazy"></div></figure>
+        <figure class="slide"><div class="frame"><img src="images/dogs/rescue-4.jpg" alt="A rescue dog rolling over while Jolene holds its yellow Adopt Me leash" loading="lazy"></div></figure>
+      </div>
+      <button class="car-btn next" type="button" aria-label="Next photo">›</button>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">🐾 Dog rescue</span>
+      <h2 class="section-title">Helping dogs find their furever homes</h2>
+      <!-- EDIT: what she does to help (fostering, walking, events...) -->
+      <p class="lead">I volunteer with the <b>Tracy Dog Girls</b>, helping rescue dogs get ready for their furever homes.</p>
+      <div class="stat">
+        <span class="big-num">6+</span>
+        <span>dogs found their<br>homes this year</span>
+        <img class="stat-penguin pose" data-pose="cheer" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPORTS ================= -->
+<section class="sports" id="sports">
+  <div class="wrap">
+    <div class="sports-text reveal">
+      <span class="eyebrow">🏀 Sports</span>
+      <h2 class="section-title">On the court</h2>
+      <p class="lead">Badminton, basketball, and volleyball keep me moving, and I love being part of a team.</p>
+      <div class="stats-row">
+      <div class="sport-stats">
+        <div class="stat"><span class="big-num">3+</span><span>years of<br>badminton</span></div>
+        <div class="stat"><span class="big-num">4+</span><span>years of<br>basketball</span></div>
+        <div class="stat"><span class="big-num">2+</span><span>years of<br>volleyball</span></div>
+      </div>
+      <img class="sports-penguin pose" data-pose="ball" alt="">
+      </div>
+    </div>
+    <!-- Sports photos live in images/sports/. Other players' faces are blurred. -->
+    <div class="carousel light sports-photos reveal">
+      <button class="car-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="track" tabindex="0" aria-label="Sports photos">
+        <figure class="slide"><div class="frame"><img src="images/sports/basketball-1.jpg" alt="Jolene holding a basketball on the court" loading="lazy" style="object-position: center 22%"></div><figcaption>Basketball · 4+ years</figcaption></figure>
+        <figure class="slide"><div class="frame"><img src="images/sports/volleyball-1.jpg" alt="Jolene warming up with a volleyball alongside her team" loading="lazy" style="object-position: 70% center"></div><figcaption>Volleyball · 2+ years</figcaption></figure>
+      </div>
+      <button class="car-btn next" type="button" aria-label="Next photo">›</button>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUSICAL THEATER ================= -->
+<section class="theater" id="theater">
+  <div class="spots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal theater-head">
+      <span class="eyebrow">🎭 Musical theater</span>
+      <h2 class="section-title">I was in <em>101 Dalmatians</em></h2>
+      <!-- EDIT: her role and a line about what she loved about it -->
+      <p class="lead">Being part of a musical was so much fun: the songs, the rehearsals, and the rush of being on stage.</p>
+    </div>
+    <!-- EDIT: put photos in images/theater/ and swap each .frame placeholder for
+         <img src="images/theater/photo-1.jpg" alt="describe the photo">
+         Add or remove <figure class="slide"> blocks for more or fewer photos. -->
+    <div class="carousel reveal" id="carousel"><!-- add more <figure class="slide"> blocks and it becomes a swipeable carousel -->
+      <button class="car-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="track" tabindex="0" aria-label="Photos from 101 Dalmatians">
+        <figure class="slide">
+          <div class="frame"><img src="images/theater/dalmatians-1.jpg" alt="The cast of 101 Dalmatians on stage in costume" loading="lazy"></div>
+          <figcaption>On stage</figcaption>
+        </figure>
+      </div>
+      <button class="car-btn next" type="button" aria-label="Next photo">›</button>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAVORITE POEM ================= -->
+<section class="story" id="poem">
+  <div class="stars" aria-hidden="true">
+    <i style="top:10%;left:8%"></i><i style="top:18%;left:30%;animation-delay:1s"></i>
+    <i style="top:8%;left:55%;animation-delay:.5s"></i><i style="top:22%;left:84%;animation-delay:1.6s"></i>
+    <i style="top:40%;left:94%;animation-delay:2.2s"></i><i style="top:62%;left:4%;animation-delay:.8s"></i>
+    <i style="top:80%;left:22%;animation-delay:1.3s"></i><i style="top:74%;left:76%;animation-delay:.3s"></i>
+  </div>
+  <div class="wrap reveal">
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2c.8-1.2 2.2-2.4 4.4-2.4 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/>
+    </svg>
+    <span class="eyebrow">📖 My favorite</span>
+    <h2 class="section-title">The Tell-Tale Heart</h2>
+    <blockquote>“True! nervous, very, very dreadfully nervous I had been and am; but why will you say that I am mad?”</blockquote>
+    <cite>— Edgar Allan Poe, 1843</cite>
+    <!-- EDIT: in Jolene's words, why she loves it -->
+    <div class="why">
+      <b>Why I love it:</b> Poe makes you feel the suspense, like you can hear that heartbeat too. I love how a story this short can be so creepy and so good at the same time.
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUITAR ================= -->
+<section class="guitar" id="guitar">
+  <div class="wrap">
+    <img class="sec-penguin pose" data-pose="rock" alt="">
+    <div class="reveal">
+      <span class="eyebrow">🎸 Electric guitar</span>
+      <h2 class="section-title">Plugged in</h2>
+      <!-- EDIT: how long she's played, what she loves about it -->
+      <p class="lead">I play electric guitar, and I love how loud and expressive it can be. Here’s what I’ve been playing so far, and what I’m learning now.</p>
+      <div class="setlist">
+        <small>Tap a song to hear it</small>
+        <button type="button" class="song" aria-pressed="false" data-src="https://embed.music.apple.com/us/album/black-sheep/1103796706?i=1103796716&amp;theme=light" data-label="Playing on guitar" data-title="Black Sheep" data-artist="Metric"><span class="num">01</span><span><b>Black Sheep</b><br>Metric</span><span class="eq"><i></i><i></i><i></i></span></button>
+        <button type="button" class="song" aria-pressed="false" data-src="https://embed.music.apple.com/us/album/ampm-truck/1491914828?i=1491914835&amp;theme=light" data-label="Playing on guitar" data-title="AMPM Truck" data-artist="The Garden"><span class="num">02</span><span><b>AMPM Truck</b><br>The Garden</span><span class="eq"><i></i><i></i><i></i></span></button>
+        <button type="button" class="song active" aria-pressed="true" data-src="https://embed.music.apple.com/us/album/beverly-hills/1440865423?i=1440865427&amp;theme=light" data-label="Learning on guitar" data-title="Beverly Hills" data-artist="Weezer"><span class="num">03</span><span><b>Beverly Hills</b><br>Weezer</span><span class="eq"><i></i><i></i><i></i></span></button>
+      </div>
+    </div>
+    <div class="player reveal" id="player">
+      <div class="record" aria-hidden="true"></div>
+      <div>
+        <small id="np-label">Learning on guitar</small>
+        <h3 id="np-title">Beverly Hills</h3>
+        <p class="artist" id="np-artist">Weezer</p>
+      </div>
+      <!-- Apple Music's official preview player (about 30 seconds) -->
+      <iframe class="song-embed" id="np-embed" title="Listen to a preview of Beverly Hills by Weezer" loading="lazy"
+        allow="autoplay *; encrypted-media *; clipboard-write" height="175"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+        src="https://embed.music.apple.com/us/album/beverly-hills/1440865423?i=1440865427&amp;theme=light"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="adelie reveal">
+    <span class="eyebrow">🐧 About my penguin</span>
+    <p>The penguin on this site is an <b>Adélie penguin</b>, my favorite kind! You can spot one by the white ring around its eyes.</p>
+    <p class="fact"><b>Fun fact:</b> Adélie penguins build their nests out of pebbles, and they sometimes sneak pebbles from their neighbors’ nests.</p>
+  </div>
+  <div class="march" aria-hidden="true">
+    <img class="pose" data-pose="walk1" alt=""><img class="pose" data-pose="walk2" alt=""><img class="pose" data-pose="walk3" alt="">
+  </div>
+  <p>Jolene Tran <span id="year"></span></p>
+</footer>
+
+<script src="script.js?v=60"></script>
+<script type="module">
+  import { createPenguin3D, renderPenguinPoses } from './penguin-3d.js?v=60';
+  const stage = document.getElementById('penguin3d');
+  try {
+    createPenguin3D(stage);
+    document.querySelector('.hero-penguin').classList.add('has-3d');
+  } catch (e) {
+    stage.remove();   // no WebGL: keep the flat drawing
+  }
+  // little penguins in other sections: still poses rendered from the same 3D penguin
+  const imgs = [...document.querySelectorAll('img.pose[data-pose]')];
+  const draw = () => {
+    try {
+      const urls = renderPenguinPoses([...new Set(imgs.map((i) => i.dataset.pose))], 320);
+      imgs.forEach((i) => { i.src = urls[i.dataset.pose]; });
+    } catch (e) { imgs.forEach((i) => i.remove()); }
+  };
+  (window.requestIdleCallback || setTimeout)(draw);
+</script>
+</body>
+</html>
